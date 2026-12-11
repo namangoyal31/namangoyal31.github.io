@@ -13,8 +13,10 @@ const softwareSchema = {
   codeRepository: site.smvac,
   author: personNode,
   programmingLanguage: ['C++', 'Python'],
-  version: '2.0.0-dev',
-  dateModified: '2026-11-11',
+  identifier: `https://doi.org/${site.smvacDoi}`,
+  license: 'https://opensource.org/licenses/MIT',
+  datePublished: '2026-12-11',
+  dateModified: '2026-12-11',
 };
 ---
 <Base
@@ -33,7 +35,8 @@ const softwareSchema = {
       </p>
       <p class="meta">
         <strong style="color: var(--ink); font-weight: 600;">Naman Goyal</strong> · May 2024 – May 2026,
-        mentored by Prof. Rick Sandeepan Gupta (TIFR) · Version 2, November 2026 ·
+        mentored by Prof. Rick Sandeepan Gupta (TIFR) · Released 11 December 2026 ·
+        <a href={`https://doi.org/${site.smvacDoi}`} target="_blank" rel="noopener noreferrer">doi:{site.smvacDoi}</a> ·
         <a href={site.smvac} target="_blank" rel="noopener noreferrer">github.com/namangoyal31/SMVac</a>
       </p>
     </header>
@@ -62,13 +65,10 @@ const softwareSchema = {
         a two-loop <Math tex={'\\lambda_{\\rm eff}'} /> and the field anomalous dimension.
       </p>
       <p>
-        Version 2 replaces the original implementation. An audit showed that the quantity the
-        original code reported, an “RG-improved Fubini–Lipatov action”, is a first-order
-        perturbative estimate about the Fubini–Lipatov instanton that is unbounded below, and that
-        its reported deviations from the Fubini–Lipatov formula came from an undocumented
-        <Math tex={'\\phi^6/M_{\\rm Pl}^2'} /> term and from Planck-scale artefacts. Earlier
-        versions of this page described that construction. The original code and data are
-        preserved unchanged in the repository for traceability.
+        The original implementation, the repository's first commit, reported a first-order
+        estimate around the Fubini–Lipatov instanton instead of the bounce action. It is
+        withdrawn, together with the results this page reported from it. The current code solves
+        the bounce equation directly.
       </p>
 
       <dl class="findings">
@@ -76,7 +76,8 @@ const softwareSchema = {
           <dt>Computed</dt>
           <dd>
             The tree-level bounce action over the <Math tex={'(M_h, M_t)'} /> plane, with a
-            numerical uncertainty of <Math tex={'10^{-12}'} /> or better at standard-tier points.
+            per-point numerical uncertainty of at most <Math tex={'1.1 \\times 10^{-9}'} /> relative
+            on the controlled scans, away from Planck-sensitive and reduced-accuracy points.
           </dd>
         </div>
         <div>
@@ -181,8 +182,9 @@ const softwareSchema = {
         tex={"S = 2\\pi^{2}\\!\\int\\! d\\tau\\,\\Bigl[\\tfrac{1}{2}(f'-f)^{2} + \\tfrac{1}{4}\\lambda f^{4}\\Bigr] = T + V, \\qquad T + 2V = 0, \\qquad \\int \\frac{d\\lambda}{dx}\\, f^{4}\\, d\\tau = 0."}
       />
       <p>
-        The reference solver was chosen by comparing five methods: the legacy construction,
-        shooting in two formulations, adaptive collocation, and Chebyshev spectral collocation. It
+        The reference solver was chosen by comparing five methods: the construction of the
+        original implementation, shooting in two formulations, adaptive collocation, and Chebyshev
+        spectral collocation. It
         is Chebyshev–Lobatto collocation on <Math tex={'[\\tau_c - 15, \\tau_c + 15]'} /> with Robin
         conditions <Math tex={"f' = \\pm f"} /> and damped Newton iteration, solved at 256 and 384
         nodes and refined if the identities do not hold to <Math tex={'10^{-9}'} />. The uncertainty
@@ -278,7 +280,7 @@ const softwareSchema = {
         width={2162}
         height={1471}
         label="Fig. 2"
-        caption="Close-up [110, 140] × [160, 185] GeV on a 0.05 GeV grid, with contours of constant S. It gives the same class as the full plane at all 3,111 shared grid points. Of the 4,433 collocation failures, the shooting fallback decides 4,417 and the action bound 7; nine isolated cells on the edge of the Planck-scale dominated region remain unresolved. Figure from SMVac."
+        caption="Close-up [110, 140] × [160, 185] GeV on a 0.05 GeV grid, with the same physics as the full plane and contours of constant S. Of the 4,433 solver failures, the shooting fallback decides 4,417 and the action bound 7. Nine isolated cells on the edge of the Planck-scale dominated region remain unresolved: there the minimum of λ lies at 10^18.9 GeV, just below M_Pl, and neither the solvers nor the action bound decide them. Figure from SMVac."
       />
     </section>
 
@@ -331,16 +333,16 @@ const softwareSchema = {
       <Figure
         src="/figures/analytic_error_scaling.png"
         alt="Log–log plot of the relative deviation of four analytical estimates from the numerical bounce action against the conformal-breaking parameter q, for the controlled-scan points. The Fubini–Lipatov bound follows the dashed thick-wall law 13/(72q), from about 0.5 at small q down to 3 × 10⁻⁴ at large q; the first-order, resummed and variational estimates lie orders of magnitude lower at large q and rise steeply at small q. Stars mark parabolic-model benchmarks."
-        width={1232}
-        height={916}
+        width={1213}
+        height={967}
         label="Fig. 3"
         caption="Error of the analytical estimates against the conformal-breaking parameter q, for the standard-tier points of both controlled scans (circles cw1, squares tree): S_FL, S_E1 (first order, Espinosa 2020), S_curv and S_CGM. Dashed: the thick-wall law 13/(72q) for S_FL (Espinosa 2020). Stars: parabolic-model benchmarks. The dips in the S_E1 and S_curv errors are sign changes of S_est − S_num; neither is a bound. Figure from SMVac."
       />
       <Figure
         src="/figures/near_critical.png"
         alt="Three panels on the approach to the absolute-stability boundary. (a) The excess of the numerical action over the Fubini–Lipatov bound against q: the parabolic model and four Standard Model lines fall on one curve. (b) Relative errors of five closed-form estimates against q: only the first-order formula stays within a few per cent down to q near 0.1, while the variational estimates diverge at q = 13/72 and q = 3/32. (c) The bounce action along the Standard Model lines against the distance δ from the critical top mass, rising from about 10³ to 10⁸."
-        width={2647}
-        height={923}
+        width={2652}
+        height={970}
         label="Fig. 4"
         caption="Approach to the absolute-stability boundary. (a) S_num/S_FL − 1 against q for the parabolic model, the four SM lines and all controlled-scan points: the SM follows the one-parameter model curve to 2–3%. (b) Relative errors of S_FL, S_E1, S_curv, S_CGM and S_CGM2; only S_E1 stays finite and within a few per cent down to q ≈ 0.1, an accuracy that is empirical. Vertical lines mark the finiteness thresholds q = 13/72 and q = 3/32. (c) Action along the SM lines against δ = M_t − M_t^crit, with S_FL dashed. Figure from SMVac."
       />
@@ -355,36 +357,45 @@ const softwareSchema = {
           implementations agree to <Math tex={'10^{-10}'} /> in <Math tex={'\\lambda(M_{\\rm Pl})'} />.
         </li>
         <li>
-          <strong>β-functions.</strong> A literature-independent loop-order power-counting test,
-          which also catches the transcription errors of the original code.
+          <strong>β-functions.</strong> A loop-order power-counting test: with
+          <Math tex={'g^2'} />, <Math tex={'y^2'} /> and <Math tex={'\\lambda'} /> counted as degree
+          one, every <Math tex={'n'} />-loop term has degree <Math tex={'n + 1'} />.
         </li>
         <li>
-          <strong>Bounce solver.</strong> It reproduces the Fubini–Lipatov action for constant
-          <Math tex={'\\lambda'} /> to <Math tex={'10^{-10}'} /> and agrees with the independent
-          shooting solvers to <Math tex={'\\lesssim 10^{-11}'} /> on thick-wall, thin-wall and SM
-          benchmarks. Checks that do not rely on that agreement: exponential self-convergence,
-          long-double re-solution, domain size, quadrature-rule independence, perturbations of the
-          potential coefficients, and the exact identities.
+          <strong>Solver comparison.</strong> <code>scripts/method_comparison.py</code> runs five
+          methods on the same benchmarks: constant <Math tex={'\\lambda'} />, where the answer is
+          known exactly, a parabolic model with <Math tex={'q'} /> from 250 down to 0.1, Standard
+          Model points, and an approach to the absolute-stability boundary. The two shooting
+          solvers and Chebyshev collocation agree to <Math tex={'\\lesssim 10^{-11}'} /> relative
+          wherever all three converge, and to <Math tex={'2 \\times 10^{-10}'} /> at the closest
+          near-critical point (<Math tex={'S \\approx 2 \\times 10^{6}'} />). The construction of the
+          original implementation is not a solution of the bounce equation and is unbounded below:
+          at <Math tex={'q = 25'} /> it returns <Math tex={'-3.0 \\times 10^{17}'} />.
+          <code>tests/test_bounce.cpp</code> pins the C++ solver to this consensus and checks that it
+          reproduces <Math tex={'8\\pi^2/(3|\\lambda|)'} /> for constant <Math tex={'\\lambda'} /> to
+          <Math tex={'10^{-10}'} />.
         </li>
         <li>
-          <strong>Uncertainty.</strong> About <Math tex={'10^{-14}'} /> relative at generic points and
-          <Math tex={'10^{-12}'} /> near criticality, with a per-point estimate below
-          <Math tex={'1.1 \\times 10^{-9}'} /> in the standard tier. Numerical, approximation,
-          parametric, theoretical and Planck-model uncertainties are kept separate.
+          <strong>Uncertainty and identities.</strong> Each point is solved at two resolutions. Its
+          uncertainty is the change between them plus the Derrick and dilatation residuals times
+          <Math tex={'S'} />; the identities are monitored, not imposed by the discretization, so
+          they test the solution. Over the controlled-scan bounces that are neither Planck-sensitive
+          nor of reduced accuracy, the uncertainty is at most <Math tex={'6.7 \\times 10^{-10}'} />
+          relative for <code>cw1</code> and <Math tex={'1.1 \\times 10^{-9}'} /> for <code>tree</code>.
         </li>
         <li>
-          <strong>Bounds.</strong> No solved point violates
-          <Math tex={'S_{\\rm FL} \\le S_{\\rm num} \\le S_{\\rm CGM}'} />.
+          <strong>Bounds.</strong> Every scan point is checked against
+          <Math tex={'S_{\\rm FL} \\le S_{\\rm num} \\le S_{\\rm CGM}'} />; the controlled scans have
+          no violation.
         </li>
         <li>
-          <strong>Tests and reproducibility.</strong> Seven C++ test suites (CTest) and Python tests.
-          A seeded, stratified sample of 233 stored results, recomputed from a clean build, matched
-          the stored values.
+          <strong>Tests.</strong> C++ unit tests (CTest) and Python unit tests. CI builds and tests on
+          Ubuntu; the code is also tested on Windows (MinGW GCC 6.3).
         </li>
         <li>
-          <strong>Review.</strong> The repository records the audit of the original implementation,
-          the comparison of numerical methods, a validation report and a referee-style scientific
-          review, with the corrections that followed them.
+          <strong>Reproducibility.</strong> The stored controlled scans were made with code that is
+          not in the published history. Rerunning 50 random points of each with the released code on
+          Windows reproduces all 100 rows exactly, to the 15 significant digits stored.
         </li>
       </ul>
     </section>
@@ -435,23 +446,26 @@ const softwareSchema = {
     <section class="section prose" id="code" aria-labelledby="code-heading">
       <h2 id="code-heading"><span class="secno">08</span> Code</h2>
       <p>
-        <a href={site.smvac} target="_blank" rel="noopener noreferrer">SMVac</a> (version 2.0.0-dev) is
+        <a href={site.smvac} target="_blank" rel="noopener noreferrer">SMVac</a> is
         a CMake C++14 library (matching, β-functions, RG evolution, potential, bounce, decay and
         stability, with Chebyshev, Brent and quadrature numerics) with command-line apps for a single
         point (JSON report) and for grid scans (CSV with a metadata header), seven C++ test suites,
         and an independent Python reference implementation with its own tests. Scans are
         config-driven and parallel, and every figure is regenerated from data. The original
-        implementation is preserved unchanged in <code>legacy/</code>.
+        implementation is the repository's first commit.
       </p>
       <pre class="codeblock"><code>git clone https://github.com/namangoyal31/SMVac.git
 cd SMVac
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build --output-on-failure
-./build/smvac_point 125.15 173.34</code></pre>
+./build/smvac_point 125.13 172.60</code></pre>
       <p style="margin-top: 1.2rem;">
-        If you use SMVac, please cite it via the repository's
-        <a href={`${site.smvac}/blob/main/CITATION.cff`} target="_blank" rel="noopener noreferrer">CITATION.cff</a>.
+        If you use SMVac, please cite the Zenodo record,
+        <a href={`https://doi.org/${site.smvacDoi}`} target="_blank" rel="noopener noreferrer">doi:{site.smvacDoi}</a>,
+        with the repository's
+        <a href={`${site.smvac}/blob/main/CITATION.cff`} target="_blank" rel="noopener noreferrer">CITATION.cff</a>
+        for details.
       </p>
     </section>
   </div>

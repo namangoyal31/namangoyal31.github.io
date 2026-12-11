@@ -9,11 +9,13 @@ export const site = {
   email: 'namangoyal@iisc.ac.in',
   githubUser: 'namangoyal31',
   github: 'https://github.com/namangoyal31',
-  /** SMVac research codebase (version 2; the original implementation is kept in its legacy/ directory). */
+  /** SMVac research codebase. */
   smvac: 'https://github.com/namangoyal31/SMVac',
+  /** Zenodo DOI of SMVac, all versions (resolves to the latest release). */
+  smvacDoi: '10.5281/zenodo.25093740',
   url: 'https://namangoyal31.github.io',
   cvPath: '/cv/Naman_Goyal_CV.pdf',
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
 };
 
 /**
@@ -42,7 +44,7 @@ export const personNode = {
     'Electroweak vacuum stability',
     'Pseudo-Newtonian tests of general relativity',
   ],
-  sameAs: [site.github],
+  sameAs: [site.github, 'https://orcid.org/0009-0008-8889-6345'],
 };
 
 export const personSchema = { '@context': 'https://schema.org', ...personNode };
