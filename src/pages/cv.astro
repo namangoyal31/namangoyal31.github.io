@@ -7,28 +7,28 @@ const research = [
   {
     when: 'May 2026 – Present',
     title: 'Scattering Amplitudes and S-Matrix Bootstrap',
-    where: 'Prof. Rick Sandeepan Gupta (TIFR) · TIFR, Mumbai',
+    where: 'Prof. Rick Sandeepan Gupta, TIFR, Mumbai',
     note: 'Uniqueness of dual-resonance amplitudes from analyticity, crossing, unitarity, and Regge behavior; positivity constraints.',
     href: '/research/#s-matrix-bootstrap',
   },
   {
     when: 'May 2024 – May 2026',
     title: 'Higgs Vacuum Stability and the Cosmological Hierarchy Problem [SMVac]',
-    where: 'Prof. Rick Sandeepan Gupta (TIFR) · TIFR, Mumbai',
+    where: 'Prof. Rick Sandeepan Gupta, TIFR, Mumbai',
     note: 'C++/Python framework: NNLO matching, 3-loop RG evolution, numerical tree-level bounce of the RG-improved potential (spectral collocation) as a benchmark for analytical approximations to the decay action; Higgs–top mass-plane phase diagrams; Higgs as stochastic spectator during slow-roll inflation.',
     href: '/smvac/',
   },
   {
     when: 'Jan 2024 – May 2026',
     title: 'Tests of General Relativity in Pseudo-Newtonian Framework',
-    where: 'Prof. Banibrata Mukhopadhyay (IISc) · IISc, Bengaluru',
+    where: 'Prof. Banibrata Mukhopadhyay, IISc, Bengaluru',
     note: 'Analytical precession/redshift/lensing in pseudo-Newtonian potentials vs Schwarzschild GR; Python framework for orbital observables. Published in Eur. Phys. J. C 86, 1280 (2026).',
     href: '/publications/#pseudo-newtonian-gr',
   },
   {
     when: 'May 2025 – Jun 2025',
     title: 'Independent Reading: Lorentz Representations and Little Group Formalism',
-    where: 'Prof. Rick Sandeepan Gupta (TIFR) · TIFR, Mumbai',
+    where: 'Prof. Rick Sandeepan Gupta, TIFR, Mumbai',
     note: 'Poincaré representations; continuous spin representations (Schuster–Toro).',
     href: '/research/#little-group',
   },
@@ -45,7 +45,7 @@ const education = [
     when: 'Apr 2020 – Apr 2023',
     title: 'Higher Secondary Schooling',
     where: 'Modern Vidya Niketan (MVN), Faridabad',
-    note: 'CBSE Class X: 97.8% · CBSE Class XII: 94.4%.',
+    note: 'CBSE Class X: 97.8%; CBSE Class XII: 94.4%.',
   },
 ];
 
@@ -57,7 +57,7 @@ const programs = [
 const awards = [
   { when: '2024', title: 'PLANCKS 2024 (International Physics Competition)', note: 'Represented India at the IAPS PLANCKS finals (Dublin), 11th-place global finish; re-selected for 2025.' },
   { when: '2024', title: 'NIUS Physics Scholar (Batch 21.1)', note: 'Selected by HBCSE–TIFR; national program admitting ~70 undergraduates annually.' },
-  { when: '2023–24', title: "International Physicists' Tournament (IPT)", note: 'Indian national round: national runner-up with the IISc team in 2023 and 2024.' },
+  { when: '2023–24', title: 'International Physicists’ Tournament (IPT)', note: 'Indian national round: national runner-up with the IISc team in 2023 and 2024.' },
   { when: '2023', title: 'JEE 2023', note: 'AIR 33 in JEE Advanced (~180,000 candidates); AIR 281 in JEE Main (~1.1 million candidates).' },
   { when: '2023', title: 'KVPY Fellow', note: 'AIR 171 (SA stream); national scholarship for research careers in the basic sciences.' },
   { when: '2021–22', title: 'Indian National Astronomy Olympiad (INAO)', note: 'Selected twice for the Orientation-cum-Selection Camp (OCSC).' },
@@ -68,8 +68,7 @@ const awards = [
   ogImage="/og/cv.png">
   <div class="container">
     <header class="page-head reveal">
-      <p class="eyebrow">Curriculum vitae</p>
-      <div class="section-head" style="margin-top: 0.8rem;">
+      <div class="section-head">
         <h1 style="margin: 0;">CV</h1>
         <a class="btn btn-solid" href={site.cvPath} target="_blank" rel="noopener noreferrer">Download PDF</a>
       </div>
@@ -116,13 +115,13 @@ const awards = [
                 {journalRef(pub)}
                 {pub.doi && (
                   <>
-                    {' · '}
+                    {', '}
                     <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer">doi:{pub.doi}</a>
                   </>
                 )}
                 {pub.journal && pub.arxiv && (
                   <>
-                    {' · '}
+                    {', '}
                     <a href={`https://arxiv.org/abs/${pub.arxiv}`} target="_blank" rel="noopener noreferrer">arXiv:{pub.arxiv}</a>
                   </>
                 )}
@@ -185,8 +184,8 @@ const awards = [
         <p>
           <strong>Programming.</strong> C++ (including OpenMP parallelization), Python.
           <br />
-          <strong>Scientific computing.</strong> Multi-loop RGE evolution · adaptive ODE integration ·
-          numerical optimization · large parameter scans · scientific visualization.
+          <strong>Scientific computing.</strong> Multi-loop RGE evolution, adaptive ODE integration,
+          numerical optimization, large parameter scans, scientific visualization.
           <br />
           <strong>Libraries & software.</strong> NumPy, SciPy, Matplotlib, SymPy, Mathematica.
           <br />

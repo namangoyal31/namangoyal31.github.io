@@ -49,11 +49,13 @@ const articleSchema = publications.map((pub) => ({
 >
   <div class="container">
     <header class="page-head">
-      <p class="eyebrow">Publications</p>
       <h1>Publications</h1>
       <p class="lede prose" style="margin-top: 1.2rem;">
         Journal articles and preprints, newest first. Research software (SMVac) is listed
         below; ongoing projects are described under <a href="/research/">Research</a>.
+        My author records are on
+        <a href="https://inspirehep.net/authors/3243396" target="_blank" rel="me noopener noreferrer">INSPIRE</a>
+        and <a href="https://orcid.org/0009-0008-8889-6345" target="_blank" rel="me noopener noreferrer">ORCID</a>.
       </p>
     </header>
 
@@ -88,20 +90,21 @@ const articleSchema = publications.map((pub) => ({
         <h2 id="software-heading">Research software</h2>
       </div>
       <article class="card" style="max-width: 46rem;">
-        <p class="meta">
-          <span class="status-dot published" aria-hidden="true"></span>
-          Research code · C++14 / Python · 2026
+        <p class="meta meta-row">
+          <span><span class="status-dot published" aria-hidden="true"></span>Research code</span>
+          <span>C++14 and Python</span>
+          <span>2026</span>
         </p>
         <h3 style="margin-top: 0;"><a href={site.smvac} target="_blank" rel="noopener noreferrer">SMVac: analytical approximations versus a numerical reference for electroweak vacuum decay</a></h3>
         <p>
           Solves the tree-level bounce of the RG-improved Standard Model potential numerically, with a
           validated uncertainty, and uses it to test the analytical approximations to the vacuum decay
-          action, with phase diagrams of the Higgs–top mass plane.
+          action, with phase diagrams in the plane of the Higgs and top masses.
         </p>
         <p class="meta">
           Zenodo, <a href={`https://doi.org/${site.smvacDoi}`} target="_blank" rel="noopener noreferrer">doi:{site.smvacDoi}</a>
         </p>
-        <span class="card-link"><a href="/smvac/">Project page →</a></span>
+        <span class="card-link"><a href="/smvac/">Project page</a></span>
       </article>
     </section>
   </div>

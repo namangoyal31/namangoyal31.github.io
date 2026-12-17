@@ -25,7 +25,6 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
     <canvas class="hero-field" aria-hidden="true"></canvas>
     <div class="container">
       <div class="hero-inner">
-        <p class="eyebrow reveal" style="--reveal-delay: 0ms">Theoretical Physics · High Energy Theory</p>
         <h1 class="reveal" style="--reveal-delay: 70ms">{site.name}</h1>
         <p class="affiliation reveal" style="--reveal-delay: 140ms">
           {site.role}, {site.institution}. Currently at TIFR, Mumbai, on scattering amplitudes
@@ -75,7 +74,7 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
         <span class="secno">01</span>
         <h2 id="publication-heading">Publication</h2>
         <span style="flex:1"></span>
-        <a class="smallcaps" href="/publications/">publications →</a>
+        <a class="smallcaps" href="/publications/">All publications</a>
       </div>
       <div class="reveal" style="--reveal-delay: 120ms">
         <PubCard pub={featured} />
@@ -96,13 +95,15 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
             <li>
               <span class="row-no">{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <p class="meta">
-                  <span class="status-dot current" aria-hidden="true"></span>
-                  ongoing · {p.period} · {p.mentors} · {p.place}
+                <p class="meta meta-row">
+                  <span><span class="status-dot current" aria-hidden="true"></span>ongoing</span>
+                  <span>{p.period}</span>
+                  {p.mentors && <span>{p.mentors}</span>}
+                  {p.place && <span>{p.place}</span>}
                 </p>
                 <p class="row-title"><a href={`/research/#${p.id}`}>{p.title}</a></p>
                 <p class="row-excerpt" set:html={renderRich(p.summary)} />
-                <span class="row-link"><a href={`/research/#${p.id}`}>read more<span class="visually-hidden"> on {p.shortTitle ?? p.title}</span> →</a></span>
+                <span class="row-link"><a href={`/research/#${p.id}`}>read more<span class="visually-hidden"> on {p.shortTitle ?? p.title}</span></a></span>
               </div>
             </li>
           ))
@@ -118,7 +119,7 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
         <span class="secno">03</span>
         <h2 id="selected-heading">Selected research</h2>
         <span style="flex:1"></span>
-        <a class="smallcaps" href="/research/">all research →</a>
+        <a class="smallcaps" href="/research/">All research</a>
       </div>
       <ul class="row-list reveal" style="--reveal-delay: 120ms">
         {
@@ -128,13 +129,15 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
               <li>
                 <span class="row-no">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <p class="row-meta meta">
-                    {p.period} · {p.mentors} · {p.place}
-                    {pub && <span class="row-pub"> · published in {journalRef(pub)}</span>}
+                  <p class="row-meta meta meta-row">
+                    <span>{p.period}</span>
+                    {p.mentors && <span>{p.mentors}</span>}
+                    {p.place && <span>{p.place}</span>}
+                    {pub && <span class="row-pub">published in {journalRef(pub)}</span>}
                   </p>
                   <p class="row-title"><a href={`/research/#${p.id}`}>{p.shortTitle ?? p.title}</a></p>
                   <p class="row-excerpt" set:html={renderRich(firstSentence(p.summary))} />
-                  <span class="row-link"><a href={`/research/#${p.id}`}>read more<span class="visually-hidden"> on {p.shortTitle ?? p.title}</span> →</a></span>
+                  <span class="row-link"><a href={`/research/#${p.id}`}>read more<span class="visually-hidden"> on {p.shortTitle ?? p.title}</span></a></span>
                 </div>
               </li>
             );
@@ -151,7 +154,7 @@ const firstSentence = (text: string) => text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
         <span class="secno">04</span>
         <h2 id="timeline-heading">Chronology</h2>
         <span style="flex:1"></span>
-        <a class="smallcaps" href="/research/#chronology">full timeline →</a>
+        <a class="smallcaps" href="/research/#chronology">Full timeline</a>
       </div>
       <div class="reveal" style="--reveal-delay: 120ms">
         <Timeline items={timeline.slice(-5)} />

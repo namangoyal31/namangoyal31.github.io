@@ -27,17 +27,18 @@ const softwareSchema = {
   ogImage="/og/smvac.png">
   <div class="container">
     <header class="page-head reveal">
-      <p class="eyebrow">Research software · C++ / Python</p>
       <h1>SMVac</h1>
       <p class="lede" style="max-width: 42rem;">
         A numerical study of electroweak vacuum stability in the Standard Model: the analytical
         approximations to the bounce action, tested against a validated numerical solution.
       </p>
-      <p class="meta">
-        <strong style="color: var(--ink); font-weight: 600;">Naman Goyal</strong> · May 2024 – May 2026,
-        mentored by Prof. Rick Sandeepan Gupta (TIFR) · Released 11 December 2026 ·
-        <a href={`https://doi.org/${site.smvacDoi}`} target="_blank" rel="noopener noreferrer">doi:{site.smvacDoi}</a> ·
-        <a href={site.smvac} target="_blank" rel="noopener noreferrer">github.com/namangoyal31/SMVac</a>
+      <p class="meta meta-row">
+        <span><strong style="color: var(--ink); font-weight: 600;">Naman Goyal</strong></span>
+        <span>Research software in C++ and Python</span>
+        <span>May 2024 – May 2026, mentored by Prof. Rick Sandeepan Gupta (TIFR)</span>
+        <span>Released 11 December 2026</span>
+        <span><a href={`https://doi.org/${site.smvacDoi}`} target="_blank" rel="noopener noreferrer">doi:{site.smvacDoi}</a></span>
+        <span><a href={site.smvac} target="_blank" rel="noopener noreferrer">github.com/namangoyal31/SMVac</a></span>
       </p>
     </header>
 
@@ -45,7 +46,7 @@ const softwareSchema = {
       <h2 id="overview-heading" style="margin-top: 1rem;"><span class="secno">01</span> Overview</h2>
       <p>
         The Standard Model of particle physics appears, from its measured parameters, to live on a
-        knife's edge. At field values far beyond any collider, the effective Higgs potential turns
+        knife’s edge. At field values far beyond any collider, the effective Higgs potential turns
         over: the quartic coupling <Math tex={'\\lambda(\\mu)'} />, run up in energy, becomes negative
         at scales of order <Math tex={'10^{10}\\text{–}10^{11}\\,\\mathrm{GeV}'} />. The electroweak
         vacuum in which we live is then not the absolute minimum of the theory but a
@@ -65,7 +66,7 @@ const softwareSchema = {
         a two-loop <Math tex={'\\lambda_{\\rm eff}'} /> and the field anomalous dimension.
       </p>
       <p>
-        The original implementation, the repository's first commit, reported a first-order
+        The original implementation, the repository’s first commit, reported a first-order
         estimate around the Fubini–Lipatov instanton instead of the bounce action. It is
         withdrawn, together with the results this page reported from it. The current code solves
         the bounce equation directly.
@@ -85,7 +86,7 @@ const softwareSchema = {
           <dd>
             The closed forms. <Math tex={'S_{\\rm FL} = 8\\pi^2/(3|\\lambda_{\\min}|)'} /> is a
             rigorous lower bound, low by 0.03–0.17% where <Math tex={'S < 5000'} /> and by up to
-            34–50% near the stability boundary. Espinosa's first-order formula stays within 1.54% at
+            34–50% near the stability boundary. Espinosa’s first-order formula stays within 1.54% at
             all 21,626 standard-tier points of the controlled scans.
           </dd>
         </div>
@@ -117,7 +118,7 @@ const softwareSchema = {
         invariance, and near the stability boundary the potential develops a second, nearly
         degenerate minimum below <Math tex={'M_{\\rm Pl}'} />. The leading correction from the
         running was derived by Espinosa (2020). SMVac measures numerically how large the error of
-        the leading formula is and where it matters, how well Espinosa's correction and other
+        the leading formula is and where it matters, how well Espinosa’s correction and other
         closed forms capture it, and where all of them fail.
       </p>
     </section>
@@ -175,7 +176,7 @@ const softwareSchema = {
       />
       <p>
         with <Math tex={'f \\sim e^{\\pm\\tau}'} /> at the two ends. Every solution satisfies two exact
-        identities, Derrick's and the dilatation identity, which are monitored at every point:
+        identities, Derrick’s and the dilatation identity, which are monitored at every point:
       </p>
       <Math
         block
@@ -405,7 +406,7 @@ const softwareSchema = {
       <p>Stated plainly, because they bound what the results mean:</p>
       <div class="callout">
         <p style="margin: 0 0 0.5rem;">
-          The full list is in the repository's README; the most important items:
+          The full list is in the repository’s README; the most important items:
         </p>
         <ul>
           <li>
@@ -452,7 +453,7 @@ const softwareSchema = {
         point (JSON report) and for grid scans (CSV with a metadata header), seven C++ test suites,
         and an independent Python reference implementation with its own tests. Scans are
         config-driven and parallel, and every figure is regenerated from data. The original
-        implementation is the repository's first commit.
+        implementation is the repository’s first commit.
       </p>
       <pre class="codeblock"><code>git clone https://github.com/namangoyal31/SMVac.git
 cd SMVac
@@ -463,7 +464,7 @@ ctest --test-dir build --output-on-failure
       <p style="margin-top: 1.2rem;">
         If you use SMVac, please cite the Zenodo record,
         <a href={`https://doi.org/${site.smvacDoi}`} target="_blank" rel="noopener noreferrer">doi:{site.smvacDoi}</a>,
-        with the repository's
+        with the repository’s
         <a href={`${site.smvac}/blob/main/CITATION.cff`} target="_blank" rel="noopener noreferrer">CITATION.cff</a>
         for details.
       </p>

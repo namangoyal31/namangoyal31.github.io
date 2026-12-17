@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-12-17 · genre: editorial (inferred)
+ * fixed: 19, 34, 48, 54, 63, 67, 25, 26b, 39b, 75, F1, side stripe · kept as identity: mono marginalia (64), numbered sections, gold accent, dark default, grid, grain, glow, live contours, drawn dividers
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · reworded "International Physicists' Tournament (IISc Team)" to the same words with a typographic apostrophe */
+/* Hallmark · kept the en dash in name pairs (Fubini–Lipatov, Paczyński–Wiita) and in date ranges, as the site always set them */
 /* ============================================================
    Naman Goyal research site. "Living preprint" identity
    Near-black ground, one warm yellow accent used deliberately,
@@ -22,6 +27,15 @@
   --mark: rgba(242, 201, 76, 0.18);
   --accent-contrast: #0b0c0f;
   --accent-rgb: 242, 201, 76;
+  --grid-line: rgba(234, 232, 225, 0.03);
+  --grid-line-accent: rgba(242, 201, 76, 0.06);
+  /* print: black on white paper whatever the screen theme */
+  --print-paper: #fff;
+  --print-ink: #111;
+  --print-muted: #444;
+  --print-rule: #ddd;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
   color-scheme: dark;
 }
 
@@ -45,6 +59,8 @@
   --mark: rgba(214, 178, 74, 0.3);
   --accent-contrast: #201a08;
   --accent-rgb: 138, 104, 14;
+  --grid-line: rgba(32, 36, 44, 0.05);
+  --grid-line-accent: rgba(201, 162, 39, 0.14);
   color-scheme: light;
 }
 
@@ -80,6 +96,11 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -90,7 +111,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-size: 1.0625rem;
   line-height: 1.72;
   font-optical-sizing: auto;
@@ -172,19 +193,20 @@ hr {
 
 .skip-link {
   position: absolute;
-  left: -9999px;
+  left: 0.75rem;
   top: 0;
+  transform: translateY(-120%);
   background: var(--accent);
   color: var(--accent-contrast);
   padding: 0.55rem 1rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   z-index: 100;
 }
 
 .skip-link:focus {
-  left: 0.75rem;
   top: 0.75rem;
+  transform: none;
 }
 
 .visually-hidden {
@@ -209,6 +231,19 @@ hr {
 
 .prose {
   max-width: 46rem;
+}
+
+/* running text at about 75 characters a line; figures, maths and tables keep the full column */
+.prose p,
+.prose li,
+.card p,
+.callout p,
+.findings dd,
+.cv-entry .what p,
+.pub-abstract,
+.pub-summary,
+.row-excerpt {
+  max-width: 37rem;
 }
 
 .prose > li {
@@ -238,28 +273,23 @@ hr {
 
 /* numbered-section marker, like the sections of a paper */
 .secno {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--accent);
-  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 .eyebrow {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--accent);
   margin: 0 0 1rem;
 }
 
 .smallcaps {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
@@ -268,7 +298,7 @@ hr {
 }
 
 .meta {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
   letter-spacing: 0.01em;
@@ -288,6 +318,7 @@ hr {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 
 /* cursor-proximity illumination: the analytic plane is barely brighter
@@ -335,8 +366,8 @@ hr {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(234, 232, 225, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(234, 232, 225, 0.03) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 96px 96px;
 }
 
@@ -348,8 +379,8 @@ hr {
   opacity: 0;
   transition: opacity 450ms ease;
   background-image:
-    linear-gradient(rgba(242, 201, 76, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(242, 201, 76, 0.06) 1px, transparent 1px);
+    linear-gradient(var(--grid-line-accent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-accent) 1px, transparent 1px);
   background-size: 96px 96px;
 }
 
@@ -474,18 +505,6 @@ main,
   opacity: 0.035;
 }
 
-[data-theme='light'] .atmosphere-grid {
-  background-image:
-    linear-gradient(rgba(32, 36, 44, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(32, 36, 44, 0.05) 1px, transparent 1px);
-}
-
-[data-theme='light'] .atmosphere-grid-accent {
-  background-image:
-    linear-gradient(rgba(201, 162, 39, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 162, 39, 0.14) 1px, transparent 1px);
-}
-
 [data-theme='light'] .atmosphere-glow {
   opacity: 0.55;
 }
@@ -529,7 +548,7 @@ button.chip {
 }
 
 .site-title {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 640;
   font-size: 1.08rem;
   color: var(--ink);
@@ -558,10 +577,8 @@ button.chip {
 }
 
 .nav-links a {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.76rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   color: var(--muted);
   text-decoration: none;
   padding: 0.5rem 0.7rem;
@@ -676,7 +693,7 @@ button.chip {
 }
 
 .hero .affiliation {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.02rem;
   color: var(--muted);
@@ -699,10 +716,10 @@ button.chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   padding: 0.66rem 1.15rem;
   border-radius: 3px;
   border: 1px solid transparent;
@@ -736,7 +753,7 @@ button.chip {
   margin: 0 0 2.1rem;
   display: grid;
   gap: 0.4rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
 }
@@ -756,17 +773,12 @@ button.chip {
 }
 
 .hero-record-title {
-  font-family: 'Source Serif 4 Variable', Georgia, serif;
+  display: block;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.95rem;
 }
 
-.hero-record-title::before {
-  content: ' · ';
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-style: normal;
-  font-size: 0.78rem;
-}
 
 @media (max-width: 520px) {
   .hero-record div {
@@ -803,7 +815,7 @@ button.chip {
 }
 
 .row-no {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--faint);
   padding-top: 0.35rem;
@@ -837,7 +849,6 @@ button.chip {
   margin: 0;
   color: var(--muted);
   font-size: 0.97rem;
-  max-width: 44rem;
 }
 
 .row-pub {
@@ -845,7 +856,7 @@ button.chip {
 }
 
 .row-link {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   margin-top: 0.6rem;
   display: inline-block;
@@ -925,7 +936,7 @@ button.chip {
 .card .card-link {
   margin-top: auto;
   padding-top: 0.5rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
 }
 
@@ -959,9 +970,8 @@ button.chip {
 }
 
 .tag {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--muted);
   border: 1px solid var(--hairline-strong);
   border-radius: 2px;
@@ -985,7 +995,7 @@ button.chip {
 }
 
 .figure-panel figcaption {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
   line-height: 1.6;
@@ -1043,10 +1053,8 @@ button.chip {
 }
 
 .timeline .t-date {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--accent);
   display: block;
   margin-bottom: 0.15rem;
@@ -1117,15 +1125,12 @@ button.chip {
 
 .pub-summary {
   margin: 1.1rem 0 0;
-  max-width: 42rem;
 }
 
 .pub-label {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--muted);
   margin: 2rem 0 0.7rem;
 }
@@ -1136,7 +1141,6 @@ button.chip {
   border-left: 2px solid var(--accent);
   padding-left: 1rem;
   margin: 0;
-  max-width: 46rem;
 }
 
 .pub-links {
@@ -1154,15 +1158,13 @@ button.chip {
   gap: 0.9rem;
   padding-left: 1.3rem;
   border-left: 1px solid var(--hairline-strong);
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   line-height: 1.55;
 }
 
 .pub-record dt {
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 
@@ -1193,9 +1195,9 @@ button.chip {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
-  padding: 0.42rem 0.8rem;
+  padding: 0.58rem 0.85rem;
   border: 1px solid var(--hairline-strong);
   border-radius: 3px;
   color: var(--ink);
@@ -1209,12 +1211,12 @@ button.chip {
 
 details.bibtex {
   margin-top: 1.1rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
 details.bibtex summary {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
   cursor: pointer;
@@ -1261,18 +1263,75 @@ details.bibtex pre {
 .pipeline li::before {
   content: counter(step, decimal-leading-zero);
   display: block;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--accent);
   margin-bottom: 0.3rem;
+}
+
+/* ---------- pressed and disabled states; touch targets ---------- */
+
+.btn:active,
+.chip:active,
+.icon-btn:active,
+.nav-links a:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.chip:disabled,
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .chip {
+    min-height: 44px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* meta lines: items split by thin rules instead of dots. Each item carries
+   a rule on its left; the row is shifted left and clipped, so the rule of
+   whichever item starts a line falls outside and only rules between items
+   show, however the line wraps. */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.3rem;
+  margin-left: -0.7em;
+  overflow: hidden;
+}
+
+.section-head .meta-row {
+  margin-block: 0;
+}
+
+.page-head .meta-row,
+.card .meta-row {
+  margin-left: -0.7em;
+  column-gap: 0;
+}
+
+.meta-row > span {
+  margin-left: -1px;
+  padding: 0 0.7em;
+  border-left: 1px solid var(--hairline-strong);
+  line-height: 1.3;
 }
 
 /* ---------- callouts ---------- */
 
 .callout {
   border: 1px solid var(--hairline-strong);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 4px 4px 0;
+  border-radius: 4px;
   background: var(--bg-soft);
   padding: 1rem 1.2rem;
   margin: 1.4rem 0;
@@ -1301,13 +1360,13 @@ pre.codeblock {
   border-radius: 4px;
   padding: 1rem 1.15rem;
   overflow-x: auto;
-  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.65;
 }
 
 code {
-  font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.84em;
   background: var(--code-bg);
   border: 1px solid var(--hairline);
@@ -1359,7 +1418,7 @@ pre.codeblock code {
 }
 
 .cv-entry .when {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--muted);
   padding-top: 0.3rem;
@@ -1373,7 +1432,7 @@ pre.codeblock code {
 .cv-entry .what .where {
   color: var(--accent);
   font-size: 0.9rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
 }
 
@@ -1391,7 +1450,7 @@ pre.codeblock code {
 }
 
 details.coursework summary {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   cursor: pointer;
   color: var(--muted);
@@ -1457,11 +1516,9 @@ details.coursework ul {
 }
 
 .footer-heading {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--accent);
   margin: 0 0 0.7rem;
 }
@@ -1500,7 +1557,7 @@ details.coursework ul {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.6rem;
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--faint);
 }
@@ -1517,11 +1574,9 @@ details.coursework ul {
 
 .toc-heading,
 .area-heading {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -1568,13 +1623,13 @@ details.coursework ul {
 }
 
 .toc-no {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--accent);
 }
 
 .toc-status {
-  font-family: 'JetBrains Mono Variable', monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--muted);
   text-align: right;
@@ -1635,10 +1690,8 @@ details.coursework ul {
 }
 
 .findings dt {
-  font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   color: var(--accent);
   padding-top: 0.3rem;
 }
@@ -1682,8 +1735,8 @@ details.coursework ul {
 
   html,
   body {
-    background: #fff !important;
-    color: #111 !important;
+    background: var(--print-paper) !important;
+    color: var(--print-ink) !important;
     font-size: 11pt;
   }
 
@@ -1693,20 +1746,20 @@ details.coursework ul {
   }
 
   h1, h2, h3, p, li, .meta, .eyebrow, .secno, .timeline .t-note {
-    color: #111 !important;
+    color: var(--print-ink) !important;
   }
 
   a {
-    color: #111 !important;
+    color: var(--print-ink) !important;
     text-decoration: none;
   }
 
   .eyebrow, .secno, .meta, .smallcaps, .timeline .t-date {
-    color: #444 !important;
+    color: var(--print-muted) !important;
   }
 
   .cv-entry, .section-head, .timeline li, .row-list li, .pub-entry, .pub-record, .card {
-    border-color: #ddd !important;
+    border-color: var(--print-rule) !important;
   }
 
   .section, .section-tight {

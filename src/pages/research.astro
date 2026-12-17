@@ -35,7 +35,6 @@ const description =
   ogImage="/og/research.png">
   <div class="container">
     <header class="page-head reveal">
-      <p class="eyebrow">Research</p>
       <h1>What I work on</h1>
       <p class="lede prose" style="margin-top: 1.2rem;">
         The common thread in my work is how far an effective description can be pushed before
@@ -90,14 +89,14 @@ const description =
                 <div class="section-head">
                   <span class="secno">{ai + 1}.{pi + 1}</span>
                   <h3 id={`${p.id}-heading`}>{p.title}</h3>
-                  <p class="meta" style="margin: 0;">
-                    <span class:list={['status-dot', p.status === 'current' && 'current']} aria-hidden="true" />
-                    {p.status === 'current' ? 'Ongoing' : 'Completed'} · {p.period}
+                  <p class="meta meta-row">
+                    <span><span class:list={['status-dot', p.status === 'current' && 'current']} aria-hidden="true" />{p.status === 'current' ? 'Ongoing' : 'Completed'}</span>
+                    <span>{p.period}</span>
                   </p>
                 </div>
-                <p class="meta">
+                <p class="meta meta-row">
                   {p.mentors && <span>{p.mentors}</span>}
-                  {p.place && <span>{p.mentors ? ' · ' : ''}{p.place}</span>}
+                  {p.place && <span>{p.place}</span>}
                 </p>
                 {pub && pub.doi && (
                   <p class="project-pub meta">
@@ -157,7 +156,7 @@ const description =
         experimental.map((p) => (
           <section class="section-tight" id={p.id} aria-labelledby={`${p.id}-heading`}>
             <h3 id={`${p.id}-heading`} style="margin-top: 0;">{p.title}</h3>
-            <p class="meta">{p.period} · {p.place}</p>
+            <p class="meta meta-row"><span>{p.period}</span><span>{p.place}</span></p>
             <div class="prose" style="margin-top: 0.8rem;">
               {p.body.map((para) => <p set:html={renderRich(para)} />)}
             </div>

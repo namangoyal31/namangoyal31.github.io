@@ -76,7 +76,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: 'Publication', href: '/publications/#pseudo-newtonian-gr' },
-      { label: 'Eur. Phys. J. C · DOI', href: 'https://doi.org/10.1140/epjc/s10052-026-16547-6' },
+      { label: 'Eur. Phys. J. C (DOI)', href: 'https://doi.org/10.1140/epjc/s10052-026-16547-6' },
       { label: 'arXiv:2602.20261', href: 'https://arxiv.org/abs/2602.20261' },
     ],
     publication: 'pseudo-newtonian-gr',
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     id: 'smvac',
     area: 'particle',
     title: 'Higgs Vacuum Stability and the Cosmological Hierarchy Problem',
-    shortTitle: 'Higgs Vacuum Stability · SMVac',
+    shortTitle: 'Higgs Vacuum Stability and SMVac',
     period: 'May 2024 – May 2026',
     status: 'completed',
     mentors: 'Prof. Rick Sandeepan Gupta (TIFR)',
@@ -96,13 +96,13 @@ export const projects: Project[] = [
     body: [
       'The measured Higgs and top masses place the Standard Model close to the boundary between absolute stability and metastability of the electroweak vacuum. Running the quartic coupling $\\lambda(\\mu)$ up in energy drives it negative at scales around $10^{10}\\text{–}10^{11}\\,\\mathrm{GeV}$, yet the physical point sits close enough to the stability line that small changes in $M_h$ or $M_t$ flip the verdict. Quantifying this requires precision control of the RG flow and of the semiclassical decay rate, and a clear account of what the available analytical approximations actually miss.',
       'SMVac, a C++14 library with an independent Python reference implementation, solves the tree-level O(4) bounce of $V = \\lambda_P(\\phi)\\phi^4/4$ numerically, where $\\lambda_P$ is the RG-improved quartic at $\\mu = \\phi$ (one-loop Coleman–Weinberg or $\\overline{\\mathrm{MS}}$), built from NNLO matching (Buttazzo et al. 2013) and three-loop Standard Model running to the Planck scale. The reference solver, Chebyshev spectral collocation chosen from five candidate methods, gives every point an uncertainty, at most $1.1 \\times 10^{-9}$ relative on the controlled scans away from Planck-sensitive and reduced-accuracy points. This solution is the benchmark against which the closed-form approximations of the literature are tested; their derivations are prior work (Wipf 1985; Espinosa 2020).',
-      'The leading formula $S_{\\mathrm{FL}} = 8\\pi^2/(3|\\lambda_{\\min}|)$ is a rigorous lower bound: it is low by $3 \\times 10^{-4}$ to $1.7 \\times 10^{-3}$ where $S < 5000$, and by up to $34\\text{–}50\\%$ near the absolute-stability boundary. Espinosa\'s first-order formula stays within $1.54\\%$ over all standard-tier points of the controlled scans, while the resummed and variational estimates diverge near criticality, because their trial shapes have a fixed spread. For the decay criterion these errors are negligible next to the scale and prescription ambiguities of RG improvement. The PDG 2026 masses lie entirely in the metastable region of this tree-level scheme, with $S = 2778$ at the central values.',
-      'The original implementation, the repository\'s first commit, reported a first-order estimate around the Fubini–Lipatov instanton instead of the bounce action. It is withdrawn, together with the results this page reported from it. The current code solves the bounce equation directly.',
+      'The leading formula $S_{\\mathrm{FL}} = 8\\pi^2/(3|\\lambda_{\\min}|)$ is a rigorous lower bound: it is low by $3 \\times 10^{-4}$ to $1.7 \\times 10^{-3}$ where $S < 5000$, and by up to $34\\text{–}50\\%$ near the absolute-stability boundary. Espinosa’s first-order formula stays within $1.54\\%$ over all standard-tier points of the controlled scans, while the resummed and variational estimates diverge near criticality, because their trial shapes have a fixed spread. For the decay criterion these errors are negligible next to the scale and prescription ambiguities of RG improvement. The PDG 2026 masses lie entirely in the metastable region of this tree-level scheme, with $S = 2778$ at the central values.',
+      'The original implementation, the repository’s first commit, reported a first-order estimate around the Fubini–Lipatov instanton instead of the bounce action. It is withdrawn, together with the results this page reported from it. The current code solves the bounce equation directly.',
       'Alongside the stability computation, I investigated the Cosmological Hierarchy Problem by modeling the Higgs field as a stochastic spectator during slow-roll inflation. The question is whether volume-weighted anthropic selection during inflation can bias Higgs initial conditions toward the metastable electroweak vacuum without introducing new low-energy degrees of freedom.',
     ],
     links: [
       { label: 'Project page', href: '/smvac/' },
-      { label: 'GitHub · SMVac', href: site.smvac },
+      { label: 'SMVac on GitHub', href: site.smvac },
     ],
   },
   {
@@ -125,7 +125,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ipt',
-    title: "International Physicists' Tournament (IISc Team)",
+    title: "International Physicists’ Tournament (IISc Team)",
     shortTitle: 'IPT Experimental Problems',
     period: '2023 – 2024',
     status: 'completed',

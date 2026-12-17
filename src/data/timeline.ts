@@ -42,7 +42,7 @@ export const timeline: TimelineItem[] = [
   {
     date: 'Feb 2026',
     title: 'Preprint: arXiv:2602.20261 [gr-qc]',
-    note: '"Tests of general relativity in pseudo-Newtonian approach" submitted with B. Mukhopadhyay and A. K. Meena.',
+    note: '“Tests of general relativity in pseudo-Newtonian approach” submitted with B. Mukhopadhyay and A. K. Meena.',
     href: '/publications/',
     happened: true,
   },
@@ -61,7 +61,7 @@ export const timeline: TimelineItem[] = [
   {
     date: 'Nov 2026',
     title: 'Published: Eur. Phys. J. C 86, 1280 (2026)',
-    note: '"Tests of general relativity in pseudo-Newtonian approach", open access in The European Physical Journal C.',
+    note: '“Tests of general relativity in pseudo-Newtonian approach”, open access in The European Physical Journal C.',
     href: '/publications/#pseudo-newtonian-gr',
     happened: true,
   },

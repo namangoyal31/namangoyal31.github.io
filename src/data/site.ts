@@ -44,14 +44,15 @@ export const personNode = {
     'Electroweak vacuum stability',
     'Pseudo-Newtonian tests of general relativity',
   ],
-  sameAs: [site.github, 'https://orcid.org/0009-0008-8889-6345'],
+  sameAs: [site.github, 'https://orcid.org/0009-0008-8889-6345', 'https://inspirehep.net/authors/3243396'],
 };
 
 export const personSchema = { '@context': 'https://schema.org', ...personNode };
 
 /** Optional academic profiles. Add a URL to have it appear in the footer/contact. */
 export const profiles: { label: string; url: string }[] = [
+  { label: 'ORCID', url: 'https://orcid.org/0009-0008-8889-6345' },
+  { label: 'INSPIRE', url: 'https://inspirehep.net/authors/3243396' },
   // { label: 'Google Scholar', url: 'https://scholar.google.com/...' },
-  // { label: 'ORCID', url: 'https://orcid.org/...' },
   // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/...' },
 ];
