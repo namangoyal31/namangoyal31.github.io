@@ -20,16 +20,16 @@ export const timeline: TimelineItem[] = [
     happened: true,
   },
   {
-    date: 'May 2024',
-    title: 'Higgs Vacuum Stability and the Cosmological Hierarchy Problem',
-    note: 'Research begins at TIFR with Prof. Rick Sandeepan Gupta; the SMVac framework grows out of this project.',
-    href: '/research/#smvac',
-    happened: true,
-  },
-  {
     date: 'Jun 2024',
     title: 'NIUS Physics Camp',
     note: 'National Initiative on Undergraduate Science, HBCSE–TIFR, Mumbai.',
+    happened: true,
+  },
+  {
+    date: 'Dec 2024',
+    title: 'Higgs Vacuum Stability and the Cosmological Hierarchy Problem',
+    note: 'Research begins at TIFR with Prof. Rick Sandeepan Gupta; the SMVac framework grows out of this project.',
+    href: '/research/#smvac',
     happened: true,
   },
   {
@@ -48,8 +48,8 @@ export const timeline: TimelineItem[] = [
   },
   {
     date: 'May 2026',
-    title: 'Pseudo-Newtonian and SMVac projects completed',
-    note: 'Both long-running research projects reach completion.',
+    title: 'Pseudo-Newtonian and Higgs vacuum projects completed',
+    note: 'The paper and the SMVac release follow later in the year.',
     happened: true,
   },
   {
@@ -63,6 +63,13 @@ export const timeline: TimelineItem[] = [
     title: 'Published: Eur. Phys. J. C 86, 1280 (2026)',
     note: '“Tests of general relativity in pseudo-Newtonian approach”, open access in The European Physical Journal C.',
     href: '/publications/#pseudo-newtonian-gr',
+    happened: true,
+  },
+  {
+    date: 'Dec 2026',
+    title: 'SMVac released',
+    note: 'Numerical solver for the bounce of electroweak vacuum decay, archived on Zenodo.',
+    href: '/smvac/',
     happened: true,
   },
   {

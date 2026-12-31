@@ -86,7 +86,7 @@ export const projects: Project[] = [
     area: 'particle',
     title: 'Higgs Vacuum Stability and the Cosmological Hierarchy Problem',
     shortTitle: 'Higgs Vacuum Stability and SMVac',
-    period: 'May 2024 – May 2026',
+    period: 'Dec 2024 – May 2026',
     status: 'completed',
     mentors: 'Prof. Rick Sandeepan Gupta (TIFR)',
     place: 'TIFR, Mumbai',
@@ -132,11 +132,11 @@ export const projects: Project[] = [
     place: 'IISc, Bengaluru',
     tags: ['Experiment', 'High-speed imaging', 'Data analysis', 'C++ simulation'],
     summary:
-      'Two experimental problems for the IISc IPT team, flame propagation in narrow tubes and the jumping hoop phenomenon, combining theory, instrumented experiments, and numerical simulation. The team was National Runner-up in both 2023 and 2024.',
+      'Two experimental problems for the IISc team in the Indian national round (INPT) of the tournament, flame propagation in narrow tubes and the jumping hoop phenomenon, combining theory, instrumented experiments, and numerical simulation. I led the team, which was National Runner-up in both 2023 and 2024.',
     body: [
       '**Traveling Flame in Narrow Tubes (2024).** Designed and 3D-printed narrow tubes with controlled obstacles to study flame propagation; characterized ignition thresholds, flame-speed regimes, and the transition from laminar deflagration to turbulent combustion; analyzed high-speed footage and pressure data to quantify turbulence onset in premixed flames in confined geometries.',
       '**Jumping Hoop Phenomenon (2023).** Developed a theoretical model for the vertical jumping of a rigid hoop driven by an off-center sliding puck, covering rotational inertia, impulsive normal forces, and the shifting center of mass. Performed controlled experiments across mass ratios and initial conditions, and implemented C++ simulations of the coupled equations of motion, achieving good agreement with observation.',
-      'The IISc team placed **National Runner-up** in both the 2023 and 2024 editions of the tournament.',
+      'I led the IISc team, which was **National Runner-up** in both 2023 and 2024.',
     ],
     links: [],
     experimental: true,
