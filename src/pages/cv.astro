@@ -6,9 +6,9 @@ import { publications, journalRef } from '../data/publications';
 const research = [
   {
     when: 'May 2026 – Present',
-    title: 'Scattering Amplitudes and S-Matrix Bootstrap',
+    title: 'Scattering Amplitudes and the S-Matrix Bootstrap (B.S. thesis)',
     where: 'Prof. Rick Sandeepan Gupta, TIFR, Mumbai',
-    note: 'Uniqueness of dual-resonance amplitudes from analyticity, crossing, unitarity, and Regge behavior; positivity constraints.',
+    note: 'What general principles, such as analyticity, unitarity, and crossing symmetry, imply for Regge trajectories in QCD-like theories. The work is mainly complex analysis.',
     href: '/research/#s-matrix-bootstrap',
   },
   {
@@ -19,17 +19,23 @@ const research = [
     href: '/smvac/',
   },
   {
+    when: 'Nov 2026 – Present',
+    title: 'Causal Entropic Principle and the Cosmological Constant',
+    where: 'Term presentation for Astroparticle Physics (Prof. Nirmal Raj), IISc, Bengaluru',
+    note: 'Presented the principle as an explanation of the observed cosmological constant, with its predicted distribution recomputed for an updated cosmic star-formation rate and minimum halo mass. Now re-deriving and recoding the full calculation.',
+  },
+  {
     when: 'Jan 2024 – May 2026',
-    title: 'Tests of General Relativity in Pseudo-Newtonian Framework',
+    title: 'Tests of General Relativity in Pseudo-Newtonian Frameworks',
     where: 'Prof. Banibrata Mukhopadhyay, IISc, Bengaluru',
-    note: 'Analytical precession/redshift/lensing in pseudo-Newtonian potentials vs Schwarzschild GR; Python framework for orbital observables. Published in Eur. Phys. J. C 86, 1280 (2026).',
+    note: 'Perihelion precession, gravitational redshift, and gravitational lensing in several pseudo-Newtonian potentials, compared with Schwarzschild and Kerr general relativity. No single potential reproduces all three effects. Published in Eur. Phys. J. C 86, 1280 (2026).',
     href: '/publications/#pseudo-newtonian-gr',
   },
   {
     when: 'May 2025 – Jun 2025',
-    title: 'Independent Reading: Lorentz Representations and Little Group Formalism',
+    title: 'Independent Reading: Lorentz Representations and the Little-Group Formalism',
     where: 'Prof. Rick Sandeepan Gupta, TIFR, Mumbai',
-    note: 'Poincaré representations; continuous spin representations (Schuster–Toro).',
+    note: 'Lorentz and Poincaré group representations, the little-group formalism for massive and massless particles, and Schuster and Toro’s work on continuous-spin representations.',
     href: '/research/#little-group',
   },
 ];
@@ -39,7 +45,7 @@ const education = [
     when: 'Aug 2023 – Exp. Apr 2027',
     title: 'B.S. (Research) in Physics',
     where: 'Indian Institute of Science, Bengaluru',
-    note: 'Cumulative GPA: 9.4 / 10.',
+    note: 'CGPA: 9.4/10. Fifth-year M.Sc. at IISc planned, Aug 2027 to 2028.',
   },
   {
     when: 'Apr 2020 – Apr 2023',
@@ -47,6 +53,10 @@ const education = [
     where: 'Modern Vidya Niketan (MVN), Faridabad',
     note: 'CBSE Class X (2021): 97.8%; CBSE Class XII (2023): 94.4%.',
   },
+];
+
+const posters = [
+  { when: 'Dec 2026', title: 'Tests of General Relativity in Pseudo-Newtonian Approach', where: 'Physics In-House Symposium, Indian Institute of Science, Bengaluru' },
 ];
 
 const programs = [
@@ -148,6 +158,21 @@ const awards = [
       }
     </section>
 
+    <section class="cv-section" aria-labelledby="cv-poster">
+      <h2 id="cv-poster">Poster Presentation</h2>
+      {
+        posters.map((r) => (
+          <div class="cv-entry">
+            <span class="when">{r.when}</span>
+            <div class="what">
+              <span class="title">{r.title}</span>
+              <div class="where">{r.where}</div>
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
     <section class="cv-section" aria-labelledby="cv-programs">
       <h2 id="cv-programs">Academic Programs</h2>
       {
@@ -182,10 +207,10 @@ const awards = [
       <h2 id="cv-skills">Technical Skills</h2>
       <div class="prose" style="font-size: 0.98rem;">
         <p>
-          <strong>Programming.</strong> C++ (including OpenMP parallelization), Python.
+          <strong>Programming.</strong> C++, Python.
           <br />
-          <strong>Scientific computing.</strong> Multi-loop RGE evolution, adaptive ODE integration,
-          numerical optimization, large parameter scans, scientific visualization.
+          <strong>Scientific computing.</strong> Multi-loop RGE evolution, ODE integration and boundary-value
+          problems, numerical optimization, large parameter scans, scientific visualization.
           <br />
           <strong>Libraries & software.</strong> NumPy, SciPy, Matplotlib, SymPy, Mathematica.
           <br />
@@ -199,9 +224,10 @@ const awards = [
       <details class="coursework">
         <summary>Expand coursework</summary>
         <ul>
-          <li><strong>Advanced theoretical physics:</strong> Quantum Field Theory I & II, Standard Model of Particle Physics, General Relativity, Advanced Mathematical Physics, Nuclear and Particle Physics.</li>
-          <li><strong>Core physics & astrophysics:</strong> Quantum Mechanics I & II, Classical Mechanics, Statistical Mechanics, Condensed Matter Physics, Fundamentals of Astrophysics, Electrodynamics, Thermal Physics.</li>
-          <li><strong>Mathematics:</strong> Linear Algebra and Analysis, Probability & Statistics, Mathematical Methods of Physics.</li>
+          <li><strong>Theoretical physics:</strong> Quantum Field Theory I & II, Standard Model of Particle Physics, Nuclear and Particle Physics, Advanced Mathematical Physics.</li>
+          <li><strong>Astro and experimental:</strong> Astroparticle Physics, Experimental High Energy Physics, Fundamentals of Astrophysics.</li>
+          <li><strong>Core physics:</strong> Quantum Mechanics I & II, Classical Mechanics, Statistical Mechanics, Electromagnetism, Condensed Matter Physics, Quantum Measurement.</li>
+          <li><strong>Mathematics:</strong> Analysis and Linear Algebra, Probability & Statistics, Mathematical Methods of Physics.</li>
         </ul>
       </details>
     </section>
