@@ -74,7 +74,7 @@
 [data-theme='light'] .toc-no,
 [data-theme='light'] .findings dt,
 [data-theme='light'] .cv-entry .what .where,
-[data-theme='light'] .nav-links a[aria-current='true'] {
+[data-theme='light'] .nav-links a[aria-current='page'] {
   color: var(--ink);
 }
 
@@ -585,7 +585,7 @@ button.chip {
   border-bottom-color: var(--hairline-strong);
 }
 
-.nav-links a[aria-current='true'] {
+.nav-links a[aria-current='page'] {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
@@ -651,7 +651,7 @@ button.chip {
     border-bottom: none;
   }
 
-  .nav-links a[aria-current='true'] {
+  .nav-links a[aria-current='page'] {
     border-bottom-color: var(--accent);
   }
 }

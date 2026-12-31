@@ -35,7 +35,7 @@ Naman-Goyal-Website/
 ├── public/                   copied verbatim into dist/
 │   ├── figures/              SMVac figures (unmodified pipeline outputs)
 │   ├── cv/Naman_Goyal_CV.pdf
-│   ├── og-image.png          1200x630 social preview
+│   ├── og-image.png          old shared preview (unused)
 │   ├── favicon.svg
 │   └── robots.txt
 ├── docs/                     this documentation set

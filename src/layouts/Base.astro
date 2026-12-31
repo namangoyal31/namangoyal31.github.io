@@ -14,7 +14,7 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description, jsonLd = [], ogImage = '/og-image.png' } = Astro.props;
+const { title, description, jsonLd = [], ogImage = '/og/home.png' } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogUrl = new URL(ogImage, site.url).href;
@@ -86,7 +86,7 @@ const isCurrent = (href: string) => currentPath === normalize(href);
               {
                 navLinks.map((link) => (
                   <li>
-                    <a href={link.href} aria-current={isCurrent(link.href) ? 'true' : undefined}>
+                    <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
                       {link.label}
                     </a>
                   </li>
@@ -145,7 +145,7 @@ const isCurrent = (href: string) => currentPath === normalize(href);
             <h2 class="footer-heading">Elsewhere</h2>
             <ul>
               <li><a href={site.github} rel="me noopener noreferrer" target="_blank">GitHub ({site.githubUser})</a></li>
-              <li><a href="https://arxiv.org/abs/2602.20261" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+              <li><a href="https://arxiv.org/a/0009-0008-8889-6345" target="_blank" rel="noopener noreferrer">arXiv</a></li>
               {profiles.map((p) => (
                 <li><a href={p.url} rel="me noopener noreferrer" target="_blank">{p.label}</a></li>
               ))}
@@ -153,7 +153,7 @@ const isCurrent = (href: string) => currentPath === normalize(href);
           </div>
         </div>
         <div class="colophon">
-          <span>© 2026 {site.name}</span>
+          <span>© {new Date().getFullYear()} {site.name}</span>
           <span>Last updated {site.lastUpdated}</span>
         </div>
       </div>

@@ -4,7 +4,7 @@ All research content is sourced from three places: the CV, the published paper
 (Eur. Phys. J. C 86, 1280 (2026); arXiv:2602.20261), and the SMVac repository.
 When you update any of those, update the matching file below. Keep the abstract verbatim
 (the journal and arXiv abstracts are identical), and keep SMVac claims consistent with
-the repository's `README.md` (§§10–11), `figures/README.md` and `results/*.json`.
+the repository's `README.md` (Results, Limitations), `figures/README.md` and `results/*.json`.
 
 ## Homepage
 
@@ -51,7 +51,7 @@ unmodified copies of `phase_diagram_full_contours.png`,
 | Content | Location |
 |---|---|
 | Web summary (education, research, awards, skills, coursework) | `src/pages/cv.astro` |
-| Downloadable PDF | `public/cv/Naman_Goyal_CV.pdf` (overwrite the file to replace it) |
+| Downloadable PDF | `public/cv/Naman_Goyal_CV.pdf` (overwrite the file to replace it; build the CV source with `\publictrue`, which leaves out the phone number) |
 | Download link target | `cvPath` in `src/data/site.ts` |
 
 ## About page, contact, profiles
@@ -71,5 +71,5 @@ unmodified copies of `phase_diagram_full_contours.png`,
   publications, cv, about), generated from `scripts/og-cards.html`:
   serve the repo root, open the page with `?card=<name>` at a 1200×630
   viewport, and screenshot to `public/og/<name>.png`.
-- `public/og-image.png`: legacy shared preview (kept as the default fallback).
+- `public/og-image.png`: old shared preview, no longer used by any page.
 - `public/favicon.svg`: monogram mark.
