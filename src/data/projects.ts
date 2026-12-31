@@ -48,12 +48,11 @@ export const projects: Project[] = [
     status: 'current',
     mentors: 'Prof. Rick Sandeepan Gupta (TIFR)',
     place: 'TIFR, Mumbai',
-    tags: ['Scattering amplitudes', 'Analyticity', 'Crossing symmetry', 'Unitarity', 'Regge behavior', 'Polynomial boundedness'],
+    tags: ['Scattering amplitudes', 'S-matrix bootstrap'],
     summary:
-      'Investigating whether the uniqueness of dual-resonance scattering amplitudes can be established directly from analyticity, crossing symmetry, unitarity, and Regge behavior, without auxiliary assumptions on their zero distribution. In parallel, I study polynomial boundedness, positivity constraints, and the analytic structure of amplitudes in the complexified Mandelstam plane, drawing on modern developments in the S-matrix bootstrap.',
+      'My B.S. thesis, at TIFR with Prof. Rick Sandeepan Gupta, is on scattering amplitudes and the S-matrix bootstrap: how far general principles constrain scattering amplitudes.',
     body: [
-      'My current work, at TIFR with Prof. Rick Sandeepan Gupta, concerns an old question: what fixes scattering amplitudes? The dual-resonance (Veneziano-type) amplitudes are uniquely simple objects, but is that uniqueness derivable or assumed? Concretely, can it be established directly from the physical principles of analyticity, crossing symmetry, unitarity, and Regge behavior, without auxiliary assumptions about the distribution of zeros of the amplitude?',
-      'In parallel, I am studying polynomial boundedness, positivity constraints, and the analytic structure of scattering amplitudes in the complexified Mandelstam plane, drawing on modern developments in the S-matrix bootstrap program. The project is ongoing; this description will grow as results do.',
+      'My B.S. thesis, at TIFR with Prof. Rick Sandeepan Gupta, is on scattering amplitudes and the S-matrix bootstrap, which studies how far general principles constrain scattering amplitudes. The project is ongoing; this description will grow as results do.',
     ],
     links: [],
   },
