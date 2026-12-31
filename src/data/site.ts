@@ -49,6 +49,7 @@ export const personNode = {
     'https://orcid.org/0009-0008-8889-6345',
     'https://inspirehep.net/authors/3243396',
     'https://scholar.google.com/citations?user=rGWaSJAAAAAJ',
+    'https://www.linkedin.com/in/n4man-goyal/',
   ],
 };
 
@@ -59,5 +60,5 @@ export const profiles: { label: string; url: string }[] = [
   { label: 'ORCID', url: 'https://orcid.org/0009-0008-8889-6345' },
   { label: 'INSPIRE', url: 'https://inspirehep.net/authors/3243396' },
   { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=rGWaSJAAAAAJ' },
-  // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/n4man-goyal/' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/n4man-goyal/' },
 ];
